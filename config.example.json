@@ -1,0 +1,35 @@
+{
+  "read_only": false,
+  "modules": [],
+  "tool_language": "zh",
+  "server_name": "cad-mcp-odd",
+  "log_level": "INFO",
+  "log_file": null,
+
+  "cad": {
+    "type": "autocad",
+    "startup_wait_time": 20,
+    "command_delay": 0,
+    "retry_max_attempts": 5,
+    "retry_base_delay": 0.3,
+    "retry_backoff_factor": 2.0,
+    "call_timeout": 120,
+    "text_style": {
+      "mode": "auto",
+      "name": "CAD_MCP_ODD_CN",
+      "font_name": "宋体",
+      "charset": 136
+    }
+  },
+
+  "capture": {
+    "scope": "drawing",
+    "max_pixels": 1400,
+    "zoom_extents_first": true
+  },
+
+  "output": {
+    "directory": "./output",
+    "default_filename": "drawing.dwg"
+  }
+}

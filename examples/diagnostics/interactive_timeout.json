@@ -1,0 +1,16 @@
+{
+  "name": "Expected failure: interactive COM limitation",
+  "description": "OPTIONAL DIAGNOSTIC ONLY. Creates a new drawing and intentionally leaves LINE awaiting a point. Expected report: unknown with a failure screenshot; second case must not run. Press Esc manually afterwards. Never auto retry.",
+  "cases": [
+    {
+      "name": "incomplete-line-expected-timeout",
+      "steps": [{"text": "._LINE", "mode": "command", "wait": false}],
+      "expected_entities": {"type": "line", "count": 0}
+    },
+    {
+      "name": "must-not-run-after-unknown",
+      "steps": [{"text": "._CIRCLE\n0,0,0\n10\n", "wait": true}],
+      "expected_entities": {"type": "circle", "count": 1}
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "_warning": "规则数值需由持证工程师核对现行规范后使用。本文件可直接编辑，改动即时生效。",
+  "_note_correction": "K 为修正系数（GB50116 6.2.3）：特级 0.7~0.8，一级 0.8~0.9，二级 0.9~1.0。默认取 0.9 偏保守。",
+
+  "devices": {
+    "smoke": {
+      "label": "烟感",
+      "cn_name": "点型感烟火灾探测器",
+      "source": "GB50116-2013 表6.2.2 / 6.2.3 / 6.2.5 / 6.2.7",
+      "block_name": null,
+      "symbol_radius": 150,
+      "color": "红色",
+      "protect_area": 60.0,
+      "protect_radius": 5800.0,
+      "correction_k": 0.9,
+      "min_wall_distance": 500.0,
+      "min_air_outlet_distance": 1500.0,
+      "corridor_spacing": 15000.0,
+      "corridor_end_ratio": 0.5,
+      "_note": "保护面积/半径按 房间高度≤6m、屋顶坡度≤15°、地面面积>80㎡ 取值。S≤80㎡ 时规范允许 A=80㎡ R=6.7m，此处统一取严格值。"
+    },
+    "heat": {
+      "label": "温感",
+      "cn_name": "点型感温火灾探测器",
+      "source": "GB50116-2013 表6.2.2",
+      "block_name": null,
+      "symbol_radius": 150,
+      "color": "橙色",
+      "protect_area": 20.0,
+      "protect_radius": 3600.0,
+      "correction_k": 0.9,
+      "min_wall_distance": 500.0,
+      "corridor_spacing": 10000.0,
+      "corridor_end_ratio": 0.5
+    },
+    "sprinkler": {
+      "label": "喷淋",
+      "cn_name": "洒水喷头",
+      "source": "GB50084-2017 表7.1.2（中危险级I级）",
+      "block_name": null,
+      "symbol_radius": 120,
+      "color": "青色",
+      "protect_area": 12.5,
+      "protect_radius": 2550.0,
+      "correction_k": 1.0,
+      "max_spacing": 3600.0,
+      "min_wall_distance": 100.0,
+      "max_wall_distance": 1800.0,
+      "corridor_spacing": 3600.0,
+      "corridor_end_ratio": 0.5,
+      "_note": "喷淋按最大间距布置，不按保护面积折算——间距是硬约束。"
+    },
+    "speaker": {
+      "label": "广播",
+      "cn_name": "消防应急广播扬声器",
+      "source": "GB50116-2013 6.5.2",
+      "block_name": null,
+      "symbol_radius": 200,
+      "color": "黄色",
+      "protect_radius": 25000.0,
+      "protect_area": 0.0,
+      "correction_k": 1.0,
+      "min_wall_distance": 500.0,
+      "corridor_spacing": 25000.0,
+      "corridor_end_max": 12500.0,
+      "corridor_end_ratio": 0.5,
+      "only_public_areas": true,
+      "_note": "任何部位到最近扬声器直线距离≤25m；走道末端≤12.5m。主要布置在走道和大厅。"
+    },
+    "exit_sign": {
+      "label": "疏散指示",
+      "cn_name": "方向标志灯",
+      "source": "GB51309-2018 3.2.9",
+      "block_name": null,
+      "symbol_radius": 200,
+      "color": "绿色",
+      "protect_area": 0.0,
+      "protect_radius": 20000.0,
+      "correction_k": 1.0,
+      "min_wall_distance": 300.0,
+      "corridor_spacing": 20000.0,
+      "corridor_end_ratio": 0.5,
+      "only_corridors": true,
+      "_note": "走道方向标志灯间距≤20m；袋形走道≤10m（本引擎暂不区分袋形，取保守值需手工调 corridor_spacing）。"
+    },
+    "emergency_light": {
+      "label": "应急照明",
+      "cn_name": "消防应急照明灯具",
+      "source": "GB51309-2018 3.2.5（照度要求，间距随灯具配光而定）",
+      "block_name": null,
+      "symbol_radius": 180,
+      "color": "白色",
+      "protect_area": 30.0,
+      "protect_radius": 6000.0,
+      "correction_k": 1.0,
+      "min_wall_distance": 500.0,
+      "corridor_spacing": 12000.0,
+      "corridor_end_ratio": 0.5,
+      "_note": "规范给的是地面照度（走道≥1.0lx），不是间距。此处按常用灯具的经验间距近似，必须按实际灯具配光校核。"
+    }
+  },
+
+  "classification": {
+    "_note": "几何分类——不依赖房间名。酒店客房层这类图纸，四周是客房、中间是走道，靠形状就能判断。",
+    "corridor_aspect_ratio": 3.0,
+    "corridor_max_width": 3600.0,
+    "small_room_area": 6.0,
+    "hall_area": 100.0
+  }
+}

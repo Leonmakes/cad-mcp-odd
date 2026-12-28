@@ -1,0 +1,41 @@
+{
+  "name": "CAD command input and capture smoke test",
+  "description": "Runs in a new drawing. Send each command and all parameters together; split input is not reliable on this AutoCAD 2020 setup. Entity counts are absolute across cases. Replace steps with complete plugin command input and keep explicit result assertions.",
+  "cases": [
+    {
+      "name": "circle-complete-command",
+      "steps": [
+        {
+          "text": "._CIRCLE\n0,0,0\n25\n",
+          "mode": "command",
+          "wait": true
+        },
+        {
+          "text": "._ZOOM\n_E\n",
+          "mode": "command",
+          "wait": true
+        }
+      ],
+      "expected_entities": {
+        "type": "circle",
+        "count": 1,
+        "radius": 25,
+        "center": [0, 0, 0]
+      }
+    },
+    {
+      "name": "line-complete-command",
+      "steps": [
+        {"text": "._LINE\n100,0,0\n200,0,0\n\n", "mode": "command", "wait": true},
+        {"text": "._ZOOM\n_E\n", "mode": "command", "wait": true}
+      ],
+      "expected_entities": {
+        "type": "line",
+        "count": 1,
+        "length": 100,
+        "start": [100, 0, 0],
+        "end": [200, 0, 0]
+      }
+    }
+  ]
+}

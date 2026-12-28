@@ -1,0 +1,14 @@
+{
+  "_warning": "Synthetic test data. No code, jurisdiction or safety approval is implied.",
+  "devices": {
+    "demo": {
+      "label": "Demo",
+      "source": "Geometry test only",
+      "protect_area": 24,
+      "protect_radius": 3200,
+      "min_wall_distance": 200,
+      "symbol_radius": 80,
+      "color": "red"
+    }
+  }
+}
